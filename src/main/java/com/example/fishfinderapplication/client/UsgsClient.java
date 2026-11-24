@@ -1,6 +1,7 @@
 package com.example.fishfinderapplication.client;
 
 import com.example.fishfinderapplication.model.WaterDataResponse;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
 
@@ -9,13 +10,13 @@ import org.springframework.web.client.RestClient;
  * Docs: https://api.waterdata.usgs.gov/ogcapi/v1/
  */
 @Component
-public class WaterDataClient {
+public class UsgsClient {
 
     private final RestClient restClient;
 
-    public WaterDataClient(){
+    public UsgsClient(@Value("${usgs.base-url}") String baseUrl) {
         this.restClient = RestClient.builder()
-                .baseUrl("https://api.waterdata.usgs.gov")
+                .baseUrl(baseUrl)
                 .build();
     }
 

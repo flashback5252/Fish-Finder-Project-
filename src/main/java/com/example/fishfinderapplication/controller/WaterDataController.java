@@ -2,10 +2,7 @@ package com.example.fishfinderapplication.controller;
 
 import com.example.fishfinderapplication.model.WaterDataResponse;
 import com.example.fishfinderapplication.service.WaterDataService;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 /**
  * Try it: GET http://localhost:8080/api/water-data
@@ -14,6 +11,7 @@ import org.springframework.web.bind.annotation.RestController;
  * Parameter code 00010 = water temperature (degC).
  */
 @RestController
+@CrossOrigin(origins = "http://localhost:5173")
 @RequestMapping("/api/water-data")
 public class WaterDataController {
 

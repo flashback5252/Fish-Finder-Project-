@@ -1,8 +1,1 @@
-com\example\fishfinderapplication\FishFinderApplication.class
-com\example\fishfinderapplication\model\WaterDataResponse$Geometry.class
-com\example\fishfinderapplication\model\WaterDataResponse$Properties.class
-com\example\fishfinderapplication\service\WaterDataService.class
-com\example\fishfinderapplication\model\WaterDataResponse$Feature.class
-com\example\fishfinderapplication\client\WaterDataClient.class
-com\example\fishfinderapplication\model\WaterDataResponse.class
-com\example\fishfinderapplication\controller\WaterDataController.class
+com/example/fishfinderapplication/client/UsgsClient.class

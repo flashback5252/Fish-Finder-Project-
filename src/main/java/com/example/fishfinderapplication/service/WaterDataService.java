@@ -1,19 +1,19 @@
 package com.example.fishfinderapplication.service;
 
-import com.example.fishfinderapplication.client.WaterDataClient;
+import com.example.fishfinderapplication.client.UsgsClient;
 import com.example.fishfinderapplication.model.WaterDataResponse;
 import org.springframework.stereotype.Service;
 
 @Service
 public class WaterDataService {
 
-    private final WaterDataClient waterDataClient;
+    private final UsgsClient usgsClient;
 
-    public WaterDataService(WaterDataClient waterDataClient) {
-        this.waterDataClient = waterDataClient;
+    public WaterDataService(UsgsClient usgsClient) {
+        this.usgsClient = usgsClient;
     }
 
     public WaterDataResponse getContinuousValues(String monitoringLocationId, String parameterCode, int limit) {
-        return waterDataClient.getContinuousValues(monitoringLocationId, parameterCode, limit);
+        return usgsClient.getContinuousValues(monitoringLocationId, parameterCode, limit);
     }
 }
