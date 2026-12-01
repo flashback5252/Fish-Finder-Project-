@@ -1,15 +1,10 @@
-package com.example.fishfinderapplication.model;
+package com.example.fishfinderapplication.client;
 
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 import java.util.List;
 
-/**
- * The parts of the USGS Water Data OGC API "continuous" response we care about.
- * The response is GeoJSON: a FeatureCollection where each feature is one reading.
- */
-public record WaterDataResponse(
+public record UsgsResponse(
         int numberReturned,
         List<Feature> features
 ) {

@@ -1,7 +1,6 @@
 package com.example.fishfinderapplication.client;
 
-import com.example.fishfinderapplication.model.WaterDataResponse;
-import org.springframework.beans.factory.annotation.Value;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
 
@@ -14,13 +13,11 @@ public class UsgsClient {
 
     private final RestClient restClient;
 
-    public UsgsClient(@Value("${usgs.base-url}") String baseUrl) {
-        this.restClient = RestClient.builder()
-                .baseUrl(baseUrl)
-                .build();
+    public UsgsClient(@Qualifier("usgsRestClient") RestClient restClient) {
+        this.restClient = restClient;
     }
 
-    public WaterDataResponse getContinuousValues(String monitoringLocationId, String parameterCode, int limit) {
+    public UsgsResponse getContinuousValues(String monitoringLocationId, String parameterCode, int limit) {
         return restClient.get()
                 .uri(uri -> uri.path("/ogcapi/v1/collections/continuous/items")
                         .queryParam("monitoring_location_id", monitoringLocationId)
@@ -29,6 +26,6 @@ public class UsgsClient {
                         .queryParam("f", "json")
                         .build())
                 .retrieve()
-                .body(WaterDataResponse.class);
+                .body(UsgsResponse.class);
     }
 }

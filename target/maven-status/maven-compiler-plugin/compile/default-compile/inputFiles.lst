@@ -1,5 +1,15 @@
 /Users/mattranieri/Downloads/FishFinderApplication/src/main/java/com/example/fishfinderapplication/FishFinderApplication.java
+/Users/mattranieri/Downloads/FishFinderApplication/src/main/java/com/example/fishfinderapplication/client/StockingClient.java
+/Users/mattranieri/Downloads/FishFinderApplication/src/main/java/com/example/fishfinderapplication/client/StockingResponse.java
 /Users/mattranieri/Downloads/FishFinderApplication/src/main/java/com/example/fishfinderapplication/client/UsgsClient.java
+/Users/mattranieri/Downloads/FishFinderApplication/src/main/java/com/example/fishfinderapplication/client/UsgsResponse.java
+/Users/mattranieri/Downloads/FishFinderApplication/src/main/java/com/example/fishfinderapplication/client/WeatherClient.java
+/Users/mattranieri/Downloads/FishFinderApplication/src/main/java/com/example/fishfinderapplication/client/WeatherResponse.java
+/Users/mattranieri/Downloads/FishFinderApplication/src/main/java/com/example/fishfinderapplication/config/RestClientConfig.java
+/Users/mattranieri/Downloads/FishFinderApplication/src/main/java/com/example/fishfinderapplication/config/WebConfig.java
+/Users/mattranieri/Downloads/FishFinderApplication/src/main/java/com/example/fishfinderapplication/controller/StockingController.java
 /Users/mattranieri/Downloads/FishFinderApplication/src/main/java/com/example/fishfinderapplication/controller/WaterDataController.java
-/Users/mattranieri/Downloads/FishFinderApplication/src/main/java/com/example/fishfinderapplication/model/WaterDataResponse.java
+/Users/mattranieri/Downloads/FishFinderApplication/src/main/java/com/example/fishfinderapplication/controller/WeatherController.java
+/Users/mattranieri/Downloads/FishFinderApplication/src/main/java/com/example/fishfinderapplication/service/StockingService.java
 /Users/mattranieri/Downloads/FishFinderApplication/src/main/java/com/example/fishfinderapplication/service/WaterDataService.java
+/Users/mattranieri/Downloads/FishFinderApplication/src/main/java/com/example/fishfinderapplication/service/WeatherService.java
