@@ -1,0 +1,80 @@
+{
+  "waterBodies": [
+    {
+      "id": "USGS-01467042",
+      "waterName": "Pennypack Creek",
+      "stockingArea": "8600 Pine Rd Parking Lot / Lorimer Park Stocked Section",
+      "latitude": 40.0897,
+      "longitude": -75.0691,
+      "historicalDataNote": "Note: Stocked trout species and stocking areas are based on historical/seasonal PFBC records. Water and weather metrics are live.",
+      "waterLevel": 3.28,
+      "waterLevelUnit": "ft",
+      "waterTemp": 48.2,
+      "weather": {
+        "airTempF": 54,
+        "windSpeedMph": 7,
+        "condition": "Partly Cloudy"
+      },
+      "fishingRules": {
+        "licenseRequired": true,
+        "summary": "Stocked Trout Waters — PA Fishing License & Trout Permit Required. Check current season creel and size limits before keeping fish.",
+        "regulationsUrl": "https://www.pa.gov/agencies/fishandboat/fishing/stocking/trout-stocking"
+      },
+      "fishPopulation": [
+        {
+          "species": "Brown Trout",
+          "description": "Golden-brown body with dark and red-orange spots; prefers deeper pools, undercut banks, and shaded cover.",
+          "abundance": "Stocked"
+        },
+        {
+          "species": "Rainbow Trout",
+          "description": "Silvery body with a distinct pink-red lateral stripe and black speckling; active in riffles and steady currents.",
+          "abundance": "Stocked"
+        },
+        {
+          "species": "Golden Rainbow Trout",
+          "description": "Bright gold-yellow hatchery-bred variant of Rainbow Trout stocked by PFBC as a trophy catch.",
+          "abundance": "Stocked"
+        }
+      ]
+    },
+    {
+      "id": "USGS-01473000",
+      "waterName": "Perkiomen Creek",
+      "stockingArea": "Graterford & Upper Perkiomen Stocked Sections",
+      "latitude": 40.2294,
+      "longitude": -75.4519,
+      "historicalDataNote": "Note: Stocked trout species and stocking areas are based on historical/seasonal PFBC records. Water and weather metrics are live.",
+      "waterLevel": 2.45,
+      "waterLevelUnit": "ft",
+      "waterTemp": 51.4,
+      "weather": {
+        "airTempF": 53,
+        "windSpeedMph": 6,
+        "condition": "Partly Cloudy"
+      },
+      "fishingRules": {
+        "licenseRequired": true,
+        "summary": "Stocked Trout Waters — PA Fishing License & Trout Permit Required. Check current season creel and size limits before keeping fish.",
+        "regulationsUrl": "https://www.pa.gov/agencies/fishandboat/fishing/stocking/trout-stocking"
+      },
+      "fishPopulation": [
+        {
+          "species": "Brown Trout",
+          "description": "Golden-brown body with dark and red-orange spots; prefers deeper pools, undercut banks, and shaded cover.",
+          "abundance": "Stocked"
+        },
+        {
+          "species": "Rainbow Trout",
+          "description": "Silvery body with a distinct pink-red lateral stripe and black speckling; active in riffles and steady currents.",
+          "abundance": "Stocked"
+        },
+        {
+          "species": "Golden Rainbow Trout",
+          "description": "Bright gold-yellow hatchery-bred variant of Rainbow Trout stocked by PFBC as a trophy catch.",
+          "abundance": "Stocked"
+        }
+      ]
+    }
+  ]
+}
