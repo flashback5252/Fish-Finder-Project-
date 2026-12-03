@@ -2,6 +2,7 @@ package com.example.fishfinderapplication.service;
 
 import com.example.fishfinderapplication.client.StockingClient;
 import com.example.fishfinderapplication.client.StockingResponse;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -15,6 +16,7 @@ public class StockingService {
         this.stockingClient = stockingClient;
     }
 
+    @Cacheable("stockings")
     public List<StockingResponse> getStockings(String county, String startDate, String endDate) {
         return stockingClient.getStockings(county, startDate, endDate);
     }
