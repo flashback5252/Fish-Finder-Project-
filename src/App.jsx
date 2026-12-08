@@ -60,6 +60,12 @@ const FISHING_RULES = {
   regulationsUrl: 'https://www.pa.gov/agencies/fishandboat/fishing/stocking/trout-stocking',
 };
 
+/**
+ * Extracts a numeric value from USGS API response data.
+ * Handles multiple possible data structures from USGS water data endpoints.
+ * @param {Object} data - The USGS API response data
+ * @returns {number|null} The extracted numeric value, or null if not found
+ */
 function extractUsgsValue(data) {
   if (!data) return null;
   if (typeof data.value === 'number' || typeof data.value === 'string') return Number(data.value);
@@ -68,6 +74,12 @@ function extractUsgsValue(data) {
   return null;
 }
 
+/**
+ * Main Fish Finder application component.
+ * Displays an interactive map of Montgomery County, PA creeks with stocked trout.
+ * Shows live water levels, temperatures, and weather conditions for each location.
+ * Includes search functionality and Google Maps directions integration.
+ */
 export default function App() {
   const mapContainer = useRef(null);
   const map = useRef(null);
@@ -79,7 +91,11 @@ export default function App() {
       spot.waterName.toLowerCase().includes(search.trim().toLowerCase())
   );
 
-  // Fly to a creek and open its popup
+  /**
+   * Flies the map to the selected creek location and opens its popup.
+   * Closes any other open popups before opening the selected one.
+   * @param {Object} spot - The water body object containing id, latitude, longitude, and waterName
+   */
   function handleSelectCreek(spot) {
     setSearch(spot.waterName);
     if (!map.current) return;
@@ -113,6 +129,12 @@ export default function App() {
 
     map.current.addControl(new mapboxgl.NavigationControl(), 'top-right');
 
+    /**
+     * Loads all water body data from the backend API.
+     * Fetches stocking data, water levels, water temperatures, and weather conditions
+     * for each creek. Creates map markers with popups displaying the collected data.
+     * Falls back to default trout data if backend is unavailable.
+     */
     async function loadAllWaterBodies() {
       try {
         // Fetch stocking data once
