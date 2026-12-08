@@ -4,17 +4,22 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
 import java.util.List;
 
+/**
+ * NWS gridpoint forecast. Only the fields the app uses are mapped; the rest are ignored.
+ */
 @JsonIgnoreProperties(ignoreUnknown = true)
 public record WeatherResponse(
         Properties properties
 ) {
 
+    /** Forecast periods in chronological order. */
     @JsonIgnoreProperties(ignoreUnknown = true)
     public record Properties(
             List<Period> periods
     ) {
     }
 
+    /** One forecast period (e.g. "Tonight", "Wednesday"); times are ISO-8601 with offset. */
     @JsonIgnoreProperties(ignoreUnknown = true)
     public record Period(
             String name,

@@ -8,6 +8,10 @@ import org.springframework.web.client.RestClient;
 
 import java.util.Locale;
 
+/**
+ * Calls the National Weather Service API (no API key, but a User-Agent is required).
+ * Docs: https://www.weather.gov/documentation/services-web-api
+ */
 @Component
 public class WeatherClient {
 
@@ -17,6 +21,7 @@ public class WeatherClient {
         this.restClient = restClient;
     }
 
+    /** Looks up the NWS forecast office and grid cell for a coordinate (NWS accepts at most 4 decimals). */
     public PointResponse getPoint(double lat, double lon) {
         return restClient.get()
                 .uri("/points/{lat},{lon}",
@@ -26,6 +31,7 @@ public class WeatherClient {
                 .body(PointResponse.class);
     }
 
+    /** Returns the 12-hour-period forecast; NWS needs two calls since forecasts are keyed by grid, not lat/lon. */
     public WeatherResponse getForecast(double lat, double lon) {
         PointResponse.Properties p = getPoint(lat, lon).properties();
         return restClient.get()
@@ -35,6 +41,7 @@ public class WeatherClient {
                 .body(WeatherResponse.class);
     }
 
+    /** The subset of the /points response needed to build the forecast URL. */
     @JsonIgnoreProperties(ignoreUnknown = true)
     public record PointResponse(Properties properties) {
         @JsonIgnoreProperties(ignoreUnknown = true)

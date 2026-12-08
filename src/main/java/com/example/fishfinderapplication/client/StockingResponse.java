@@ -35,6 +35,7 @@ public record StockingResponse(
         );
     }
 
+    /** Returns the trimmed field at index i, or "" if the row is shorter than expected. */
     private static String field(String[] f, int i) {
         return i < f.length ? f[i].trim() : "";
     }

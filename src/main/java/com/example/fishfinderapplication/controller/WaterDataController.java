@@ -4,6 +4,9 @@ import com.example.fishfinderapplication.client.UsgsResponse;
 import com.example.fishfinderapplication.service.WaterDataService;
 import org.springframework.web.bind.annotation.*;
 
+/**
+ * REST endpoint for USGS stream gauge readings.
+ */
 @RestController
 @RequestMapping("/api/water-data")
 public class WaterDataController {
@@ -14,6 +17,7 @@ public class WaterDataController {
         this.waterDataService = waterDataService;
     }
 
+    /** GET /api/water-data?siteId=&parameterCode=&limit= (parameterCode defaults to "00010" = water temperature). */
     @GetMapping
     public UsgsResponse getWaterData(
             @RequestParam(defaultValue = "USGS-01473900") String siteId,

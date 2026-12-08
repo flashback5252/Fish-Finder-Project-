@@ -17,6 +17,7 @@ public class UsgsClient {
         this.restClient = restClient;
     }
 
+    /** Returns the most recent readings for one parameter (e.g. "00010" = water temperature) at a site. */
     public UsgsResponse getContinuousValues(String monitoringLocationId, String parameterCode, int limit) {
         return restClient.get()
                 .uri(uri -> uri.path("/ogcapi/v1/collections/continuous/items")

@@ -7,6 +7,9 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 
+/**
+ * Fetches trout stockings, caching results per county and date range.
+ */
 @Service
 public class StockingService {
 

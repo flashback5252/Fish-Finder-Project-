@@ -6,6 +6,9 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+/**
+ * REST endpoint for PA trout stocking events.
+ */
 @RestController
 @RequestMapping("/api/stocking")
 public class StockingController {
@@ -16,6 +19,7 @@ public class StockingController {
         this.stockingService = stockingService;
     }
 
+    /** GET /api/stocking?county=&startDate=&endDate= (dates are yyyy-MM-dd; blank means open-ended). */
     @GetMapping
     public List<StockingResponse> getStockings(
             @RequestParam(defaultValue = "Montgomery") String county,

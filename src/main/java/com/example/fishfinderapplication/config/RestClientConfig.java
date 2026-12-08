@@ -6,9 +6,14 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClient.Builder;
 
+/**
+ * Defines one RestClient per external API, each with its own base URL and headers.
+ * Clients pick theirs by bean name with @Qualifier.
+ */
 @Configuration
 public class RestClientConfig {
 
+    /** USGS Water Data API. */
     @Bean
     public RestClient usgsRestClient(Builder builder, @Value("${usgs.base-url}") String baseUrl) {
         return builder
@@ -16,6 +21,7 @@ public class RestClientConfig {
                 .build();
     }
 
+    /** National Weather Service API; rejects requests without a User-Agent. */
     @Bean
     public RestClient weatherRestClient(Builder builder,
                                         @Value("${natweather.base-url}") String baseUrl,
@@ -27,6 +33,7 @@ public class RestClientConfig {
                 .build();
     }
 
+    /** PA Fish and Boat Commission trout stocking site. */
     @Bean
     public RestClient stockingRestClient(Builder builder,
                                          @Value("${stocking.base-url}") String baseUrl,

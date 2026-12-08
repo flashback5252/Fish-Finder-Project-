@@ -5,6 +5,9 @@ import com.example.fishfinderapplication.client.WeatherResponse;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 
+/**
+ * Fetches NWS forecasts, caching results per exact lat/lon pair.
+ */
 @Service
 public class WeatherService {
 
