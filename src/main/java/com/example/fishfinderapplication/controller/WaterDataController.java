@@ -26,5 +26,11 @@ public class WaterDataController {
     ) {
         return waterDataService.getContinuousValues(siteId, parameterCode, limit);
     }
-
+    // Controller: just pulls params from the URL and hands off
+    @GetMapping("/api/waters/nearby")
+    public List<WaterBody> nearby(@RequestParam double lat,
+                                  @RequestParam double lon,
+                                  @RequestParam(defaultValue = "25") double radiusMiles) {
+        return waterCatalogService.findNearby(lat, lon, radiusMiles);
+    }
 }
