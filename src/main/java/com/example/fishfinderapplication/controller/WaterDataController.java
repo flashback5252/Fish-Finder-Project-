@@ -1,8 +1,12 @@
 package com.example.fishfinderapplication.controller;
 
 import com.example.fishfinderapplication.client.UsgsResponse;
+import com.example.fishfinderapplication.model.WaterBody;
 import com.example.fishfinderapplication.service.WaterDataService;
+import com.example.fishfinderapplication.service.WaterCatalogService;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 /**
  * REST endpoint for USGS stream gauge readings.
@@ -28,7 +32,7 @@ public class WaterDataController {
     }
     // Controller: just pulls params from the URL and hands off
     @GetMapping("/api/waters/nearby")
-    public List<WaterBody> nearby(@RequestParam double lat,
+    public List<WaterBody> findNearby(@RequestParam double lat,
                                   @RequestParam double lon,
                                   @RequestParam(defaultValue = "25") double radiusMiles) {
         return waterCatalogService.findNearby(lat, lon, radiusMiles);
