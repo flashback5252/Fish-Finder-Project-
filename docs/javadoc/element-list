@@ -1,0 +1,8 @@
+com.example.fishfinderapplication
+com.example.fishfinderapplication.client
+com.example.fishfinderapplication.config
+com.example.fishfinderapplication.controller
+com.example.fishfinderapplication.exception
+com.example.fishfinderapplication.model
+com.example.fishfinderapplication.service
+com.example.fishfinderapplication.util

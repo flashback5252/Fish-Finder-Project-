@@ -1,0 +1,72 @@
+[
+  {
+    "id": "pennypack-creek",
+    "name": "Pennypack Creek",
+    "type": "STREAM",
+    "county": "Montgomery",
+    "parkingAccess": "Lorimer Park Parking Lot (8600 Pine Rd, Huntingdon Valley)",
+    "lat": 40.0897,
+    "lon": -75.0691,
+    "usgsStationId": "USGS-01467042",
+    "stockingName": "Pennypack Creek",
+    "regulationSummary": "Stocked Trout Waters — PA Fishing License & Trout Permit Required.",
+    "regulationsUrl": "https://www.pa.gov/agencies/fishandboat/fishing/stocking/trout-stocking",
+    "stockedSpecies": ["Brown Trout", "Rainbow Trout", "Golden Rainbow Trout"]
+  },
+  {
+    "id": "perkiomen-creek",
+    "name": "Perkiomen Creek",
+    "type": "STREAM",
+    "county": "Montgomery",
+    "parkingAccess": "Central Perkiomen Valley Park Lot (1 Plank Rd, Schwenksville)",
+    "lat": 40.2298,
+    "lon": -75.4519,
+    "usgsStationId": "USGS-01473000",
+    "stockingName": "Perkiomen Creek",
+    "regulationSummary": "Stocked Trout Waters — PA Fishing License & Trout Permit Required.",
+    "regulationsUrl": "https://www.pa.gov/agencies/fishandboat/fishing/stocking/trout-stocking",
+    "stockedSpecies": ["Brown Trout", "Rainbow Trout", "Golden Rainbow Trout"]
+  },
+  {
+    "id": "wissahickon-creek",
+    "name": "Wissahickon Creek",
+    "type": "STREAM",
+    "county": "Montgomery",
+    "parkingAccess": "Fort Washington State Park — Militia Hill Lot (Flourtown)",
+    "lat": 40.1235,
+    "lon": -75.2186,
+    "usgsStationId": "USGS-01473900",
+    "stockingName": "Wissahickon Creek",
+    "regulationSummary": "Stocked Trout Waters — Delayed Harvest / Regular Season rules apply.",
+    "regulationsUrl": "https://www.pa.gov/agencies/fishandboat/fishing/stocking/trout-stocking",
+    "stockedSpecies": ["Brown Trout", "Rainbow Trout", "Golden Rainbow Trout"]
+  },
+  {
+    "id": "stony-creek",
+    "name": "Stony Creek",
+    "type": "STREAM",
+    "county": "Montgomery",
+    "parkingAccess": "Norristown Farm Park Lot (2500 Upper Farm Rd, East Norriton)",
+    "lat": 40.1456,
+    "lon": -75.3492,
+    "usgsStationId": "USGS-01473470",
+    "stockingName": "Stony Creek",
+    "regulationSummary": "Stocked Trout Waters — PA Fishing License & Trout Permit Required.",
+    "regulationsUrl": "https://www.pa.gov/agencies/fishandboat/fishing/stocking/trout-stocking",
+    "stockedSpecies": ["Brown Trout", "Rainbow Trout"]
+  },
+  {
+    "id": "unami-creek",
+    "name": "Unami Creek & Green Lane",
+    "type": "STREAM",
+    "county": "Montgomery",
+    "parkingAccess": "Green Lane Park — Snyder Rd Access Lot (2144 Snyder Rd, Green Lane)",
+    "lat": 40.3401,
+    "lon": -75.4832,
+    "usgsStationId": "USGS-01473000",
+    "stockingName": "Unami Creek",
+    "regulationSummary": "Stocked Trout Waters (Regional Gauge: Perkiomen at Graterford).",
+    "regulationsUrl": "https://www.pa.gov/agencies/fishandboat/fishing/stocking/trout-stocking",
+    "stockedSpecies": ["Brown Trout", "Rainbow Trout", "Golden Rainbow Trout"]
+  }
+]
