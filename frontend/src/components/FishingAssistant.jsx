@@ -1,6 +1,5 @@
 import { useState } from 'react';
-
-const API_BASE = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080';
+import { fetchJson } from '../lib/api';
 
 /**
  * AI-powered fishing assistant chat component.
@@ -48,14 +47,18 @@ export default function FishingAssistant({ selectedWater, liveData }) {
             : 'No creek currently selected.';
 
         try {
-            const res = await fetch(`${API_BASE}/api/chat`, {
+            const data = await fetchJson('/api/chat', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ question: userText, creekContext: context })
+                body: JSON.stringify({ question: userText, creekContext: context }),
+                timeoutMs: 30000
             });
-            const data = await res.json();
-            setMessages((prev) => [...prev, { role: 'bot', text: data.reply || data.message || 'No response.' }]);        } catch {
-            setMessages((prev) => [...prev, { role: 'bot', text: 'Unable to reach Fish Finder AI backend.' }]);
+            setMessages((prev) => [...prev, { role: 'bot', text: data.reply || 'No response.' }]);
+        } catch (err) {
+            const text = err.offline
+                ? 'Unable to reach the Fish Finder AI backend. Is the server running?'
+                : `Sorry, something went wrong: ${err.message}`;
+            setMessages((prev) => [...prev, { role: 'bot', text, error: true }]);
         } finally {
             setLoading(false);
         }
@@ -86,8 +89,8 @@ export default function FishingAssistant({ selectedWater, liveData }) {
                         {messages.map((m, i) => (
                             <div key={i} style={{
                                 alignSelf: m.role === 'user' ? 'flex-end' : 'flex-start',
-                                background: m.role === 'user' ? '#0284c7' : '#f1f5f9',
-                                color: m.role === 'user' ? 'white' : '#0f172a',
+                                background: m.role === 'user' ? '#0284c7' : m.error ? '#fef2f2' : '#f1f5f9',
+                                color: m.role === 'user' ? 'white' : m.error ? '#991b1b' : '#0f172a',
                                 padding: '8px 10px', borderRadius: 8, maxWidth: '85%'
                             }}>
                                 {m.text}
@@ -100,6 +103,7 @@ export default function FishingAssistant({ selectedWater, liveData }) {
                             value={input}
                             onChange={(e) => setInput(e.target.value)}
                             placeholder="Best lure for today's water?"
+                            maxLength={1000}
                             style={{ flex: 1, border: 'none', padding: '10px 12px', fontSize: 13, outline: 'none' }}
                         />
                         <button type="submit" style={{ background: '#0f766e', color: 'white', border: 'none', padding: '0 14px', cursor: 'pointer', fontWeight: 600 }}>

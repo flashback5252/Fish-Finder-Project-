@@ -1,23 +1,40 @@
 package com.example.fishfinderapplication.config;
 
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.MediaType;
+import org.springframework.http.client.ClientHttpRequestFactory;
+import org.springframework.http.client.JdkClientHttpRequestFactory;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClient.Builder;
 
+import java.net.http.HttpClient;
+import java.time.Duration;
+
 /**
- * Defines one RestClient per external API, each with its own base URL and headers.
+ * Defines one RestClient per external API, each with its own base URL, headers and timeouts.
  * Clients pick theirs by bean name with @Qualifier.
+ * Timeouts come from {@link HttpClientProperties} so a slow upstream API can't hang a request forever;
+ * a timeout surfaces as a ResourceAccessException, which GlobalExceptionHandler maps to 504.
  */
 @Configuration
+@EnableConfigurationProperties({HttpClientProperties.class, GeminiProperties.class})
 public class RestClientConfig {
+
+    private final HttpClientProperties http;
+
+    public RestClientConfig(HttpClientProperties http) {
+        this.http = http;
+    }
 
     /** USGS Water Data API. */
     @Bean
     public RestClient usgsRestClient(Builder builder, @Value("${usgs.base-url}") String baseUrl) {
         return builder
                 .baseUrl(baseUrl)
+                .requestFactory(requestFactory(http.readTimeout()))
                 .build();
     }
 
@@ -28,6 +45,7 @@ public class RestClientConfig {
                                         @Value("${natweather.user-agent}") String userAgent) {
         return builder
                 .baseUrl(baseUrl)
+                .requestFactory(requestFactory(http.readTimeout()))
                 .defaultHeader("User-Agent", userAgent)
                 .defaultHeader("Accept", "application/geo+json")
                 .build();
@@ -40,7 +58,34 @@ public class RestClientConfig {
                                          @Value("${stocking.user-agent}") String userAgent) {
         return builder
                 .baseUrl(baseUrl)
+                .requestFactory(requestFactory(http.readTimeout()))
                 .defaultHeader("User-Agent", userAgent)
                 .build();
+    }
+
+    /**
+     * Google Gemini API. The key is sent as a header (not a URL query parameter)
+     * so it never shows up in logs or exception messages.
+     */
+    @Bean
+    public RestClient geminiRestClient(Builder builder, GeminiProperties gemini) {
+        builder.baseUrl(gemini.baseUrl())
+                .requestFactory(requestFactory(gemini.readTimeout()))
+                .defaultHeader("Accept", MediaType.APPLICATION_JSON_VALUE);
+        if (gemini.isConfigured()) {
+            builder.defaultHeader("x-goog-api-key", gemini.apiKey());
+        }
+        return builder.build();
+    }
+
+    /** JDK HttpClient-backed factory with the shared connect timeout and the given read timeout. */
+    private ClientHttpRequestFactory requestFactory(Duration readTimeout) {
+        HttpClient httpClient = HttpClient.newBuilder()
+                .connectTimeout(http.connectTimeout())
+                .followRedirects(HttpClient.Redirect.NORMAL)
+                .build();
+        JdkClientHttpRequestFactory factory = new JdkClientHttpRequestFactory(httpClient);
+        factory.setReadTimeout(readTimeout);
+        return factory;
     }
 }

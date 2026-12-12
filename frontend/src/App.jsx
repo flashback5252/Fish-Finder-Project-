@@ -1,11 +1,14 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import mapboxgl from 'mapbox-gl';
 import 'mapbox-gl/dist/mapbox-gl.css';
 import FishingAssistant from './components/FishingAssistant';
+import { fetchJson } from './lib/api';
 import './App.css';
 
-mapboxgl.accessToken = import.meta.env.VITE_MAPBOX_TOKEN;
-const API_BASE = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080';
+const MAPBOX_TOKEN = import.meta.env.VITE_MAPBOX_TOKEN;
+mapboxgl.accessToken = MAPBOX_TOKEN;
+const MISSING_TOKEN_MESSAGE =
+    'Map unavailable: VITE_MAPBOX_TOKEN is not set. Copy frontend/.env.example to frontend/.env and restart "npm run dev".';
 
 /**
  * Main application component for Fish Finder.
@@ -33,39 +36,87 @@ export default function App() {
     /** @type {[boolean, Function]} Loading state for fetching live data */
     const [loadingDetails, setLoadingDetails] = useState(false);
 
+    /** @type {[string[], Function]} Live data sources that failed for the selected creek */
+    const [detailErrors, setDetailErrors] = useState([]);
+
+    /** @type {[string|null, Function]} App-level error shown in the banner (backend offline, map failure, ...) */
+    const [status, setStatus] = useState(null);
+
+    /** @type {[string|null, Function]} Map-specific error (missing/invalid Mapbox token) */
+    const [mapError, setMapError] = useState(MAPBOX_TOKEN ? null : MISSING_TOKEN_MESSAGE);
+
+    /** Markers currently on the map, so a reload doesn't duplicate them. */
+    const markers = useRef([]);
+
     const query = search.trim().toLowerCase();
 
     /**
-     * Initializes the Mapbox map and loads parking lot pins from the backend API.
-     * Fetches water bodies from /api/waters and adds markers to the map.
-     * Each marker is clickable and sets the selected water body.
+     * Loads water bodies from /api/waters and adds a clickable parking-lot pin for each one.
+     * On failure, shows the error in the status banner (with a Retry button).
      */
-    useEffect(() => {
-        const m = new mapboxgl.Map({
-            container: container.current,
-            style: 'mapbox://styles/mapbox/streets-v12',
-            center: [-75.31, 40.19],
-            zoom: 10
-        });
-        map.current = m;
+    const loadWaters = useCallback(async () => {
+        setStatus(null);
+        try {
+            const data = await fetchJson('/api/waters');
+            if (!Array.isArray(data)) throw new Error('Unexpected data from /api/waters.');
+            setWaters(data);
 
-        fetch(`${API_BASE}/api/waters`)
-            .then((res) => res.json())
-            .then((data) => {
-                setWaters(data);
+            markers.current.forEach((mk) => mk.remove());
+            markers.current = [];
+            if (!map.current) return;
 
-                data.forEach((w) => {
+            data
+                .filter((w) => Number.isFinite(w.lat) && Number.isFinite(w.lon))
+                .forEach((w) => {
                     const pin = new mapboxgl.Marker({ color: '#dc2626' })
                         .setLngLat([w.lon, w.lat])
-                        .addTo(m);
+                        .addTo(map.current);
                     pin.getElement().style.cursor = 'pointer';
                     pin.getElement().addEventListener('click', () => setSelected(w));
+                    markers.current.push(pin);
                 });
-            })
-            .catch(() => setStatus('Backend Offline — Check localhost:8080'));
-
-        return () => m.remove();
+        } catch (err) {
+            setStatus(err.message || 'Could not load creeks.');
+        }
     }, []);
+
+    /**
+     * Initializes the Mapbox map, then loads the creek pins.
+     * A missing or rejected Mapbox token shows a message instead of crashing the page.
+     */
+    useEffect(() => {
+        let m = null;
+        if (MAPBOX_TOKEN) {
+            try {
+                m = new mapboxgl.Map({
+                    container: container.current,
+                    style: 'mapbox://styles/mapbox/streets-v12',
+                    center: [-75.31, 40.19],
+                    zoom: 10
+                });
+                m.on('error', (e) => {
+                    const code = e?.error?.status;
+                    if (code === 401 || code === 403) {
+                        setMapError('Map unavailable: the Mapbox token was rejected. Check VITE_MAPBOX_TOKEN in frontend/.env.');
+                    } else {
+                        console.warn('Mapbox error:', e?.error || e);
+                    }
+                });
+                map.current = m;
+            } catch (err) {
+                setMapError(`Map failed to load: ${err.message}`);
+            }
+        }
+
+        loadWaters();
+
+        return () => {
+            markers.current.forEach((mk) => mk.remove());
+            markers.current = [];
+            if (m) m.remove();
+            map.current = null;
+        };
+    }, [loadWaters]);
 
     /**
      * Handles selection of a creek.
@@ -82,26 +133,44 @@ export default function App() {
             map.current.flyTo({ center: [selected.lon, selected.lat], zoom: 13 });
         }
 
+        let cancelled = false;
         setLoadingDetails(true);
-        Promise.all([
-            fetch(`${API_BASE}/api/water-data?siteId=${selected.usgsStationId}&parameterCode=00065&limit=1`).then((r) => r.json()).catch(() => null),
-            fetch(`${API_BASE}/api/water-data?siteId=${selected.usgsStationId}&parameterCode=00010&limit=1`).then((r) => r.json()).catch(() => null),
-            fetch(`${API_BASE}/api/weather?lat=${selected.lat}&lon=${selected.lon}`).then((r) => r.json()).catch(() => null)
+        setDetailErrors([]);
+
+        const site = encodeURIComponent(selected.usgsStationId ?? '');
+        Promise.allSettled([
+            fetchJson(`/api/water-data?siteId=${site}&parameterCode=00065&limit=1`),
+            fetchJson(`/api/water-data?siteId=${site}&parameterCode=00010&limit=1`),
+            fetchJson(`/api/weather?lat=${selected.lat}&lon=${selected.lon}`)
         ]).then(([levelRes, tempRes, weatherRes]) => {
-            const levelVal = levelRes?.features?.[0]?.properties?.value ?? null;
-            const tempC = tempRes?.features?.[0]?.properties?.value ?? null;
-            const tempF = tempC != null ? ((tempC * 9) / 5 + 32).toFixed(1) : null;
-            const period = weatherRes?.properties?.periods?.[0] ?? null;
+            if (cancelled) return; // user picked another creek meanwhile
+
+            const errors = [];
+            if (levelRes.status === 'rejected') errors.push('water level');
+            if (tempRes.status === 'rejected') errors.push('water temperature');
+            if (weatherRes.status === 'rejected') errors.push('weather');
+            const offline = [levelRes, tempRes, weatherRes].find((r) => r.reason?.offline);
+            if (offline) setStatus(offline.reason.message);
+
+            const levelVal = levelRes.value?.features?.[0]?.properties?.value ?? null;
+            const tempC = tempRes.value?.features?.[0]?.properties?.value ?? null;
+            const tempF = tempC != null && Number.isFinite(Number(tempC)) ? ((Number(tempC) * 9) / 5 + 32).toFixed(1) : null;
+            const period = weatherRes.value?.properties?.periods?.[0] ?? null;
 
             setLiveData({
-                waterLevel: levelVal != null ? Number(levelVal).toFixed(2) : '--',
+                waterLevel: levelVal != null && Number.isFinite(Number(levelVal)) ? Number(levelVal).toFixed(2) : '--',
                 waterTemp: tempF ?? '--',
                 airTemp: period?.temperature ?? '--',
                 windSpeed: period?.windSpeed ?? '--',
                 condition: period?.shortForecast ?? '--'
             });
+            setDetailErrors(errors);
             setLoadingDetails(false);
         });
+
+        return () => {
+            cancelled = true;
+        };
     }, [selected]);
 
     return (
@@ -143,8 +212,24 @@ export default function App() {
                 </div>
             </header>
 
+            {status && (
+                <div role="alert" style={{ background: '#fef2f2', color: '#991b1b', borderBottom: '1px solid #fecaca', padding: '8px 20px', fontSize: '0.88rem', display: 'flex', alignItems: 'center', gap: 12, zIndex: 9 }}>
+                    <span style={{ flex: 1 }}>{status}</span>
+                    <button onClick={loadWaters} style={{ background: '#991b1b', color: 'white', border: 'none', borderRadius: 5, padding: '4px 10px', cursor: 'pointer', fontSize: '0.8rem' }}>
+                        Retry
+                    </button>
+                    <button onClick={() => setStatus(null)} aria-label="Dismiss" style={{ background: 'none', border: 'none', color: '#991b1b', cursor: 'pointer', fontSize: 16 }}>✕</button>
+                </div>
+            )}
+
             <div style={{ position: 'relative', flex: 1 }}>
-                <div ref={container} style={{ height: '100%', width: '100%' }} />
+                <div ref={container} style={{ height: '100%', width: '100%', background: mapError ? '#e2e8f0' : undefined }} />
+
+                {mapError && (
+                    <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 24, textAlign: 'center', color: '#334155', fontSize: '0.95rem', pointerEvents: 'none' }}>
+                        <div style={{ maxWidth: 460, background: 'white', padding: 16, borderRadius: 8, boxShadow: '0 4px 12px rgba(0,0,0,0.12)' }}>{mapError}</div>
+                    </div>
+                )}
 
                 {selected && (
                     <div style={{ position: 'absolute', top: 16, left: 16, width: 320, background: 'white', color: '#0f172a', borderRadius: 10, padding: 16, boxShadow: '0 8px 24px rgba(0,0,0,0.22)', zIndex: 20 }}>
@@ -165,6 +250,11 @@ export default function App() {
                                     <div><strong>Water Temp:</strong> {liveData?.waterTemp} °F</div>
                                     <div><strong>Weather:</strong> {liveData?.airTemp} °F · {liveData?.condition}</div>
                                     <div><strong>Wind:</strong> {liveData?.windSpeed}</div>
+                                    {detailErrors.length > 0 && (
+                                        <div style={{ marginTop: 6, color: '#b45309', fontSize: '0.78rem' }}>
+                                            Couldn’t load {detailErrors.join(', ')} right now.
+                                        </div>
+                                    )}
                                 </>
                             )}
                         </div>
