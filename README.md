@@ -14,7 +14,7 @@ Full-stack Java Spring Boot + React + Mapbox web application providing live USGS
 
 ## Local Setup & Quick Start
 1. **Backend (localhost:8080):**
-   - Open backend/ in IntelliJ IDEA.
+   - Open backend/ in IntelliJ IDEA.
    - Go to **Run -> Edit Configurations -> FishFinderApplication -> Environment variables** and add GEMINI_API_KEY=<your_key>.
    - Run FishFinderApplication.java and wait for Tomcat started on port 8080.
 2. **Frontend (localhost:5173):**
