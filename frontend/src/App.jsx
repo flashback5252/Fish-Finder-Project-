@@ -8,7 +8,7 @@ import './App.css';
 const MAPBOX_TOKEN = import.meta.env.VITE_MAPBOX_TOKEN;
 mapboxgl.accessToken = MAPBOX_TOKEN;
 const MISSING_TOKEN_MESSAGE =
-    'Map unavailable: VITE_MAPBOX_TOKEN is not set. Copy frontend/.env.example to frontend/.env and restart "npm run dev".';
+    'Map unavailable: VITE_MAPBOX_TOKEN is not set. Copy .env.example to .env in the project root, fill it in, and restart "npm run dev".';
 
 /**
  * Main application component for Fish Finder.
@@ -97,7 +97,7 @@ export default function App() {
                 m.on('error', (e) => {
                     const code = e?.error?.status;
                     if (code === 401 || code === 403) {
-                        setMapError('Map unavailable: the Mapbox token was rejected. Check VITE_MAPBOX_TOKEN in frontend/.env.');
+                        setMapError('Map unavailable: the Mapbox token was rejected. Check VITE_MAPBOX_TOKEN in the root .env.');
                     } else {
                         console.warn('Mapbox error:', e?.error || e);
                     }
