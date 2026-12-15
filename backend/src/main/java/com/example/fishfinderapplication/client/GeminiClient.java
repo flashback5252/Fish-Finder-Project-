@@ -17,12 +17,22 @@ public class GeminiClient {
     private final RestClient restClient;
     private final GeminiProperties properties;
 
+    /**
+     * Creates the client.
+     *
+     * @param restClient the RestClient configured for the Gemini API
+     * @param properties the Gemini settings (API key and model)
+     */
     public GeminiClient(@Qualifier("geminiRestClient") RestClient restClient, GeminiProperties properties) {
         this.restClient = restClient;
         this.properties = properties;
     }
 
-    /** @return true if a Gemini API key is configured */
+    /**
+     * Checks whether the assistant can be used.
+     *
+     * @return true if a Gemini API key is configured
+     */
     public boolean isConfigured() {
         return properties.isConfigured();
     }

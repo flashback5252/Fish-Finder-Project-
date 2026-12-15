@@ -17,11 +17,22 @@ public class WeatherClient {
 
     private final RestClient restClient;
 
+    /**
+     * Creates the client.
+     *
+     * @param restClient the RestClient configured for the National Weather Service API
+     */
     public WeatherClient(@Qualifier("weatherRestClient") RestClient restClient) {
         this.restClient = restClient;
     }
 
-    /** Looks up the NWS forecast office and grid cell for a coordinate (NWS accepts at most 4 decimals). */
+    /**
+     * Looks up the NWS forecast office and grid cell for a coordinate (NWS accepts at most 4 decimals).
+     *
+     * @param lat the latitude in decimal degrees
+     * @param lon the longitude in decimal degrees
+     * @return the forecast office and grid cell covering the coordinate
+     */
     public PointResponse getPoint(double lat, double lon) {
         return restClient.get()
                 .uri("/points/{lat},{lon}",
@@ -31,7 +42,13 @@ public class WeatherClient {
                 .body(PointResponse.class);
     }
 
-    /** Returns the 12-hour-period forecast; NWS needs two calls since forecasts are keyed by grid, not lat/lon. */
+    /**
+     * Returns the 12-hour-period forecast; NWS needs two calls since forecasts are keyed by grid, not lat/lon.
+     *
+     * @param lat the latitude in decimal degrees
+     * @param lon the longitude in decimal degrees
+     * @return the forecast for the coordinate
+     */
     public WeatherResponse getForecast(double lat, double lon) {
         PointResponse.Properties p = getPoint(lat, lon).properties();
         return restClient.get()
@@ -41,9 +58,20 @@ public class WeatherClient {
                 .body(WeatherResponse.class);
     }
 
-    /** The subset of the /points response needed to build the forecast URL. */
+    /**
+     * The subset of the /points response needed to build the forecast URL.
+     *
+     * @param properties the forecast office and grid cell
+     */
     @JsonIgnoreProperties(ignoreUnknown = true)
     public record PointResponse(Properties properties) {
+        /**
+         * The forecast office and grid cell covering a coordinate.
+         *
+         * @param gridId the NWS forecast office identifier
+         * @param gridX  the grid cell x coordinate
+         * @param gridY  the grid cell y coordinate
+         */
         @JsonIgnoreProperties(ignoreUnknown = true)
         public record Properties(String gridId, int gridX, int gridY) {}
     }

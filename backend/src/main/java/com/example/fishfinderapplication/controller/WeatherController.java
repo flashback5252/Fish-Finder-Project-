@@ -13,11 +13,22 @@ public class WeatherController {
 
     private final WeatherService weatherService;
 
+    /**
+     * Creates the controller.
+     *
+     * @param weatherService the service that fetches forecasts
+     */
     public WeatherController(WeatherService weatherService) {
         this.weatherService = weatherService;
     }
 
-    /** GET /api/weather?lat=&lon= (both required; NWS only covers US locations). */
+    /**
+     * {@code GET /api/weather?lat=&lon=} (both required; NWS only covers US locations).
+     *
+     * @param lat the latitude in decimal degrees
+     * @param lon the longitude in decimal degrees
+     * @return the NWS forecast for the coordinate
+     */
     @GetMapping
     public WeatherResponse getForecast(
             @RequestParam double lat,

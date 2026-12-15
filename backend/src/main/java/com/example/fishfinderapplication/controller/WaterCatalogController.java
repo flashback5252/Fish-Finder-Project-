@@ -38,7 +38,7 @@ public class WaterCatalogController {
 
     /**
      * Finds water bodies near a specified location.
-     * GET /api/waters/nearby?lat=&lon=&radiusMiles=25
+     * {@code GET /api/waters/nearby?lat=&lon=&radiusMiles=25}
      *
      * @param lat the latitude of the center point
      * @param lon the longitude of the center point

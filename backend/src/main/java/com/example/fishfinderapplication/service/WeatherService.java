@@ -13,10 +13,22 @@ public class WeatherService {
 
     private final WeatherClient weatherClient;
 
+    /**
+     * Creates the service.
+     *
+     * @param weatherClient the client used to call the National Weather Service API
+     */
     public WeatherService(WeatherClient weatherClient) {
         this.weatherClient = weatherClient;
     }
 
+    /**
+     * Returns the forecast for a coordinate, using the cached result when available.
+     *
+     * @param lat the latitude in decimal degrees
+     * @param lon the longitude in decimal degrees
+     * @return the NWS forecast
+     */
     @Cacheable("forecasts")
     public WeatherResponse getForecast(double lat, double lon) {
         return weatherClient.getForecast(lat, lon);

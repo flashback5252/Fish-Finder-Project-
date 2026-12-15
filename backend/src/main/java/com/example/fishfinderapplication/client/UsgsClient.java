@@ -13,11 +13,23 @@ public class UsgsClient {
 
     private final RestClient restClient;
 
+    /**
+     * Creates the client.
+     *
+     * @param restClient the RestClient configured for the USGS Water Data API
+     */
     public UsgsClient(@Qualifier("usgsRestClient") RestClient restClient) {
         this.restClient = restClient;
     }
 
-    /** Returns the most recent readings for one parameter (e.g. "00010" = water temperature) at a site. */
+    /**
+     * Returns the most recent readings for one parameter (e.g. "00010" = water temperature) at a site.
+     *
+     * @param monitoringLocationId the USGS site ID, e.g. "USGS-01473900"
+     * @param parameterCode        the USGS parameter code
+     * @param limit                the maximum number of readings to return
+     * @return the USGS readings
+     */
     public UsgsResponse getContinuousValues(String monitoringLocationId, String parameterCode, int limit) {
         return restClient.get()
                 .uri(uri -> uri.path("/ogcapi/v1/collections/continuous/items")

@@ -25,11 +25,22 @@ public class RestClientConfig {
 
     private final HttpClientProperties http;
 
+    /**
+     * Creates the configuration.
+     *
+     * @param http the timeout settings shared by the HTTP clients
+     */
     public RestClientConfig(HttpClientProperties http) {
         this.http = http;
     }
 
-    /** USGS Water Data API. */
+    /**
+     * USGS Water Data API.
+     *
+     * @param builder Spring's preconfigured RestClient builder
+     * @param baseUrl the API root URL
+     * @return the client for the USGS API
+     */
     @Bean
     public RestClient usgsRestClient(Builder builder, @Value("${usgs.base-url}") String baseUrl) {
         return builder
@@ -38,7 +49,14 @@ public class RestClientConfig {
                 .build();
     }
 
-    /** National Weather Service API; rejects requests without a User-Agent. */
+    /**
+     * National Weather Service API; rejects requests without a User-Agent.
+     *
+     * @param builder   Spring's preconfigured RestClient builder
+     * @param baseUrl   the API root URL
+     * @param userAgent the User-Agent header sent with every request
+     * @return the client for the National Weather Service API
+     */
     @Bean
     public RestClient weatherRestClient(Builder builder,
                                         @Value("${natweather.base-url}") String baseUrl,
@@ -51,7 +69,14 @@ public class RestClientConfig {
                 .build();
     }
 
-    /** PA Fish and Boat Commission trout stocking site. */
+    /**
+     * PA Fish and Boat Commission trout stocking site.
+     *
+     * @param builder   Spring's preconfigured RestClient builder
+     * @param baseUrl   the site root URL
+     * @param userAgent the User-Agent header sent with every request
+     * @return the client for the trout stocking site
+     */
     @Bean
     public RestClient stockingRestClient(Builder builder,
                                          @Value("${stocking.base-url}") String baseUrl,
@@ -66,6 +91,10 @@ public class RestClientConfig {
     /**
      * Google Gemini API. The key is sent as a header (not a URL query parameter)
      * so it never shows up in logs or exception messages.
+     *
+     * @param builder Spring's preconfigured RestClient builder
+     * @param gemini  the Gemini settings
+     * @return the client for the Gemini API
      */
     @Bean
     public RestClient geminiRestClient(Builder builder, GeminiProperties gemini) {

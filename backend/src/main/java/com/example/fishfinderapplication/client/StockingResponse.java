@@ -3,6 +3,24 @@ package com.example.fishfinderapplication.client;
 /**
  * One trout stocking event. Species flags are true when that species was stocked.
  * The site fills either stockingDate (yyyy-MM-dd) or weekOf (MM-dd-yyyy), not both.
+ *
+ * @param water              the name of the stocked water
+ * @param county             the county the water is in
+ * @param section            the stocked section of the water
+ * @param upperLimit         the upstream boundary of the stocked section
+ * @param lowerLimit         the downstream boundary of the stocked section
+ * @param stockingDate       the stocking date (yyyy-MM-dd), or "" if only the week is known
+ * @param weekOf             the week of the stocking (MM-dd-yyyy), or "" if the exact date is known
+ * @param brookTrout         true if brook trout were stocked
+ * @param brownTrout         true if brown trout were stocked
+ * @param rainbowTrout       true if rainbow trout were stocked
+ * @param goldenRainbowTrout true if golden rainbow trout were stocked
+ * @param meetingPlace       where the stocking meets
+ * @param meetingTime        when the stocking meets
+ * @param hatchery           the hatchery supplying the fish
+ * @param regulation         the fishing regulation that applies to the section
+ * @param regulationLink     a link to the regulation details
+ * @param season             the stocking season
  */
 public record StockingResponse(
         String water,

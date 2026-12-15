@@ -6,6 +6,11 @@ package com.example.fishfinderapplication.exception;
  */
 public class ExternalServiceException extends RuntimeException {
 
+    /**
+     * Creates the exception.
+     *
+     * @param message a description of the problem
+     */
     public ExternalServiceException(String message) {
         super(message);
     }

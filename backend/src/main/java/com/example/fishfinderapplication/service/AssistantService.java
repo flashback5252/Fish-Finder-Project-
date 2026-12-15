@@ -22,6 +22,11 @@ public class AssistantService {
 
     private final GeminiClient geminiClient;
 
+    /**
+     * Creates the service.
+     *
+     * @param geminiClient the client used to call Gemini
+     */
     public AssistantService(GeminiClient geminiClient) {
         this.geminiClient = geminiClient;
     }

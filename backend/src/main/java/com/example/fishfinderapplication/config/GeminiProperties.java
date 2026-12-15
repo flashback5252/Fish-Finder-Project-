@@ -21,7 +21,11 @@ public record GeminiProperties(
         @DefaultValue("30s") Duration readTimeout
 ) {
 
-    /** @return true if an API key has been provided */
+    /**
+     * Checks whether an API key is set.
+     *
+     * @return true if an API key has been provided
+     */
     public boolean isConfigured() {
         return apiKey != null && !apiKey.isBlank();
     }

@@ -18,11 +18,23 @@ public class StockingClient {
 
     private final RestClient restClient;
 
+    /**
+     * Creates the client.
+     *
+     * @param restClient the RestClient configured for the trout stocking site
+     */
     public StockingClient(@Qualifier("stockingRestClient") RestClient restClient) {
         this.restClient = restClient;
     }
 
-    /** Dates are yyyy-MM-dd; pass "" for either to leave that end of the range open. */
+    /**
+     * Dates are yyyy-MM-dd; pass "" for either to leave that end of the range open.
+     *
+     * @param county    the county name, e.g. "Montgomery"
+     * @param startDate the start of the range (yyyy-MM-dd), or "" to leave it open
+     * @param endDate   the end of the range (yyyy-MM-dd), or "" to leave it open
+     * @return the matching stockings, or an empty list if there are none
+     */
     public List<StockingResponse> getStockings(String county, String startDate, String endDate) {
         String html = restClient.post()
                 .uri("/Home/Secondpage")

@@ -9,10 +9,18 @@ import java.util.List;
  */
 public record GeminiRequest(List<Content> contents) {
 
-    /** One conversation turn. */
+    /**
+     * One conversation turn.
+     *
+     * @param parts the pieces of text that make up the turn
+     */
     public record Content(List<Part> parts) {}
 
-    /** One piece of a turn; the app only sends text. */
+    /**
+     * One piece of a turn; the app only sends text.
+     *
+     * @param text the text to send
+     */
     public record Part(String text) {}
 
     /**

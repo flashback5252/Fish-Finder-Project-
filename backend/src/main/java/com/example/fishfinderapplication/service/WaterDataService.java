@@ -13,10 +13,23 @@ public class WaterDataService {
 
     private final UsgsClient usgsClient;
 
+    /**
+     * Creates the service.
+     *
+     * @param usgsClient the client used to call the USGS API
+     */
     public WaterDataService(UsgsClient usgsClient) {
         this.usgsClient = usgsClient;
     }
 
+    /**
+     * Returns the most recent readings for one parameter at a site, using the cached result when available.
+     *
+     * @param monitoringLocationId the USGS site ID, e.g. "USGS-01473900"
+     * @param parameterCode        the USGS parameter code, e.g. "00010" for water temperature
+     * @param limit                the maximum number of readings to return
+     * @return the USGS readings
+     */
     @Cacheable("waterData")
     public UsgsResponse getContinuousValues(String monitoringLocationId, String parameterCode, int limit) {
         return usgsClient.getContinuousValues(monitoringLocationId, parameterCode, limit);

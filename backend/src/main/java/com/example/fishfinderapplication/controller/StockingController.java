@@ -15,11 +15,23 @@ public class StockingController {
 
     private final StockingService stockingService;
 
+    /**
+     * Creates the controller.
+     *
+     * @param stockingService the service that fetches trout stockings
+     */
     public StockingController(StockingService stockingService) {
         this.stockingService = stockingService;
     }
 
-    /** GET /api/stocking?county=&startDate=&endDate= (dates are yyyy-MM-dd; blank means open-ended). */
+    /**
+     * {@code GET /api/stocking?county=&startDate=&endDate=} (dates are yyyy-MM-dd; blank means open-ended).
+     *
+     * @param county    the county name (default: Montgomery)
+     * @param startDate the start of the range (yyyy-MM-dd), or "" to leave it open
+     * @param endDate   the end of the range (yyyy-MM-dd), or "" to leave it open
+     * @return the matching stockings
+     */
     @GetMapping
     public List<StockingResponse> getStockings(
             @RequestParam(defaultValue = "Montgomery") String county,

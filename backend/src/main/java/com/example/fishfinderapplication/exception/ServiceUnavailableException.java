@@ -6,6 +6,11 @@ package com.example.fishfinderapplication.exception;
  */
 public class ServiceUnavailableException extends RuntimeException {
 
+    /**
+     * Creates the exception.
+     *
+     * @param message a description of what is not configured
+     */
     public ServiceUnavailableException(String message) {
         super(message);
     }

@@ -16,6 +16,11 @@ public class AssistantController {
 
     private final AssistantService assistantService;
 
+    /**
+     * Creates the controller.
+     *
+     * @param assistantService the service that answers fishing questions
+     */
     public AssistantController(AssistantService assistantService) {
         this.assistantService = assistantService;
     }
@@ -35,7 +40,12 @@ public class AssistantController {
      */
     public record ChatResponse(String reply) {}
 
-    /** POST /api/chat — answers a fishing question. Errors are handled by GlobalExceptionHandler. */
+    /**
+     * POST /api/chat — answers a fishing question. Errors are handled by GlobalExceptionHandler.
+     *
+     * @param req the question and optional creek context
+     * @return the assistant's answer
+     */
     @PostMapping
     public ChatResponse askAnglerAssistant(@RequestBody ChatRequest req) {
         return new ChatResponse(assistantService.ask(req.question(), req.creekContext()));

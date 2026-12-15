@@ -14,6 +14,11 @@ public class WebConfig implements WebMvcConfigurer {
     @Value("${app.cors.allowed-origin}")
     private String allowedOrigin;
 
+    /**
+     * Allows GET, POST and OPTIONS requests to the API from the configured frontend origin.
+     *
+     * @param registry the CORS registry to add the mapping to
+     */
     @Override
     public void addCorsMappings(CorsRegistry registry) {
         registry.addMapping("/api/**")
